@@ -1,0 +1,34 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1">
+    <title>SPAWN — Keep Talking and Nobody Explodes Module</title>
+    <link rel="stylesheet" type="text/css" href="css/font.css">
+    <link rel="stylesheet" type="text/css" href="css/normalize.css">
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <script src="js/ktane-utils.js"></script>
+</head>
+<body>
+    <div class="section">
+        <div class="page page-bg-01">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">SPAWN</span>
+            </div>
+            <div class="page-content">
+                <img src="img/Component/SPAWN.gif" class="diagram">
+                <h2>On the Subject of SPAWN</h2>
+                <p class="flavour-text">When did you start being yourself?</p>
+
+                <p>The Titan Spawn on the module must be pressed a certain number of times to purify it. Five seconds after it has been pressed that many times, it will disappear and the module will solve. Pressing it additional times during that time will cause a strike.</p>
+				<p>To determine that number, convert the first two characters of the serial number into base-5 digits. The first character is the fives digit and the second is the ones digit. If this number is zero, use 1.<p>
+				<ul><li>To convert a digit to a base 5 digit, take it mod 5.</li>
+				<li>To convert a letter to a base 5 digit, convert it into base 5 taking A as 0 and Z as 24-- Y cannot normally appear and is excluded; if it is present, it is also 24. If the bomb has a serial port, use the fives digit. Otherwise, use the ones digit.</li></ul>
+				<p>If a Titan Spawn has been pressed at least once and is not ready to solve, the flash from an Unleashing module will count for five presses. If this would complete the count of presses, the purification must be confirmed by pressing the spawn once more, putting it into the ready-to-solve state. If this has not been done the next time an Unleashing module flashes, a strike will occur.</p>
+            </div>
+            <div class="page-footer relative-footer">Page 1 of 1</div>
+        </div>
+    </div>
+</body>
+</html>

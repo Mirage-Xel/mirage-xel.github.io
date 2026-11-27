@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="5.0270734mm"
+   height="14.171717mm"
+   viewBox="0 0 5.027074 14.171718"
+   version="1.1"
+   id="svg8"
+   inkscape:version="1.0 (4035a4fb49, 2020-05-01)"
+   sodipodi:docname="Afghani.svg">
+  <defs
+     id="defs2" />
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="1.4"
+     inkscape:cx="-194.24433"
+     inkscape:cy="164.21418"
+     inkscape:document-units="mm"
+     inkscape:current-layer="layer1"
+     inkscape:document-rotation="0"
+     showgrid="false"
+     inkscape:window-width="1920"
+     inkscape:window-height="1017"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     showguides="false" />
+  <metadata
+     id="metadata5">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-160.43908,-155.47935)">
+    <g
+       style="font-size:16.9333px;line-height:1;font-family:'Lucida Math Std';-inkscape-font-specification:'Lucida Math Std, Normal';letter-spacing:0.264583px;word-spacing:0.264583px;fill:#000000;fill-opacity:0.466667;stroke-width:0.264583"
+       id="text835"
+       aria-label="؋">
+      <path
+         id="path832"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16.9333px;font-family:Arial;-inkscape-font-specification:'Arial, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#000000;fill-opacity:1;stroke-width:0.264583"
+         d="m 164.74682,156.24002 -0.72761,1.19063 -1.15755,-0.79375 0.68627,-1.15755 z m 0.71933,8.78084 h -5.02707 v -1.43866 h 2.836 q 0.97564,0 1.65364,-0.19844 -1.42213,-0.20671 -1.84381,-0.38861 -0.95085,-0.41341 -0.95085,-1.40559 0,-0.86817 0.45475,-1.63711 0.51263,-0.86816 1.2485,-0.86816 0.84336,0 1.28158,1.07487 0.34726,0.85162 0.34726,2.00917 z m -1.89342,4.6302 h -1.43867 v -3.67108 h 1.43867 z m 1.14928,-7.5158 q -0.19017,-0.66973 -0.3638,-0.98392 -0.339,-0.62012 -0.81855,-0.62012 -0.23978,0 -0.40514,0.19017 -0.1571,0.1819 -0.1571,0.42168 0,0.62839 0.65319,0.84336 0.22324,0.0744 1.0914,0.14883 z" />
+    </g>
+  </g>
+</svg>

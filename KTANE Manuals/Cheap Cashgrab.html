@@ -1,0 +1,201 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1">
+    <title>Cheap Cashgrab — Keep Talking and Nobody Explodes Module</title>
+    <link rel="stylesheet" type="text/css" href="css/font.css">
+    <link rel="stylesheet" type="text/css" href="css/normalize.css">
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <script src="js/ktane-utils.js"></script>
+    <script src="js/ruleseed.js"></script>
+    <script>
+        let problems = ["Button is jammed (Takes multiple presses to become depressed)", "Two symbols are overlaid*", "Symbol is split into quadrants and shuffled", "Button rapidly flickers between two symbols*", "Symbol fails to change***", "Only half of symbol is visible", "Timer text becomes garbled**", "Score text becomes garbled**", "Symbol is only visible when module is defocused", "Interaction punch comes from wrong button", "Module appears to strike (Score still increases)", "Timer briefly freezes (module still counts down)"];
+        
+        let lag = ["0.25", "0.5", "0.75", "1.0", "1.25", "1.5", "1.75", "2.0"];
+        
+        let currencies = ["Afghani", "Austral", "Cedi", "Cent", "Colon", "Cruziero", "Dirham", "Dollar", "Dong", "Dram", "Euro", "Franc", "Guarani", "Hryniva", "Lari", "Lira", "Manat", "Mark", "Nordic Mark", "Paisa", "Pound", "Rial", "Riel", "Riyal", "Rubel", "Ruble", "Rufiyaa", "Rupee", "Shekel", "Spesmilo", "Taka", "Tamil Rupee", "Tenge", "Togrog", "Won", "Yen"];
+        
+        function setDefaultRules(rnd) {
+            setRules(rnd);
+        }
+        
+        function setRules(rnd) {
+            rnd.shuffleFisherYates(lag);
+            let lagtable = Array.from(document.querySelectorAll(`.lag`));
+                for (let i = 0; i < 8; i++)
+                    lagtable[i].innerText = lag[i];
+            rnd.shuffleFisherYates(problems);
+            let problemtable = Array.from(document.querySelectorAll(`.problem`));
+            let footnotes = Array.from(document.querySelectorAll(`.footnote`));
+            let footnotesEncountered = [false, false, false];
+            for (let i = 0; i < 8; i++) {
+                problemtable[i].innerText = problems[i];
+                const problemStart = problems[i].substring(0, 12);
+                switch (problemStart) {
+                    case "Button rapid": case "Two symbols ": footnotesEncountered[0] = true; break;
+                    case "Timer text b": case "Score text b": footnotesEncountered[1] = true; break;
+                    case "Symbol fails": footnotesEncountered[2] = true; break;
+                    default: break;
+                }
+            }
+			 rnd.shuffleFisherYates(currencies);
+            function recurse(sofar, available) {
+                function processAvailable(sq, v) {
+                    let newAvailable = available.slice(0);
+                    for (let c = 0; c < 12; c++) {
+                        let avIx = c + 12 * ((sq / 12) | 0);
+                        let ix = newAvailable[avIx].indexOf(v);
+                        if (ix !== -1) {
+                            newAvailable[avIx] = newAvailable[avIx].slice(0);
+                            newAvailable[avIx].splice(ix, 1);
+                        }
+                    }
+                    for (let r = 0; r < 12; r++) {
+                        let avIx = (sq % 12) + 12 * r;
+                        let ix = newAvailable[avIx].indexOf(v);
+                        if (ix !== -1) {
+                            newAvailable[avIx] = newAvailable[avIx].slice(0);
+                            newAvailable[avIx].splice(ix, 1);
+                        }
+                    }
+                    return newAvailable;
+                }
+    
+                let ixs = [];
+                let lowest = 12;
+                for (let sq = 0; sq < 12 * 12; sq++) {
+                    if (sofar[sq] !== null)
+                        continue;
+                    if (available[sq].length < lowest) {
+                        ixs = [sq];
+                        lowest = available[sq].length;
+                    }
+                    else if (available[sq].length === lowest)
+                        ixs.push(sq);
+                    if (lowest === 1)
+                        break;
+                }
+    
+                if (ixs.length === 0)
+                    return sofar;
+    
+                let square = ixs[rnd.next(0, ixs.length)];
+                let offset = rnd.next(0, available[square].length);
+                for (let fAvIx = 0; fAvIx < available[square].length; fAvIx++) {
+                    let avIx = (fAvIx + offset) % available[square].length;
+                    let v = available[square][avIx];
+                    sofar[square] = v;
+    
+                    let result = recurse(sofar, processAvailable(square, v));
+                    if (result !== null)
+                        return result;
+                }
+                sofar[square] = null;
+                return null;
+            }
+                let grid = recurse(
+                Array(12 * 12).fill(null),
+                Array(12 * 12).fill(null).map(x => Array(12).fill(null).map((_, c) => c)));
+                let tds = Array.from(document.querySelectorAll(`.innertable img`)); 
+                for (let i = 0; i < 144; i++) {
+                    let img = currencies[grid[i]];
+                    tds[i].setAttribute('src', `img/Cheap Cashgrab/${img}.svg`);
+                }
+                for (let i = 0; i < 3; i++)
+                    if (footnotesEncountered[i])
+                        footnotes[i].style.display = "";
+                if (footnotesEncountered[0] && footnotesEncountered[2])
+                    document.getElementById("extra-note").style.display = "";
+        }
+    </script>
+    <style>
+        table {
+            margin: 1em auto;
+            border: none;
+        }
+        .page-footer::before { content: 'Page '; }
+        .page-footer::after { content: ' of 2'; }
+        
+        .smalltable {
+        float: right;
+        font-size: 8pt;
+        max-width: 80px;
+        }
+        .outertable td {
+        border: none;
+        }
+        .innertable img {
+        width: 20px;
+        }
+        
+        div.footnotes {
+            position: relative;
+            margin-top: 2em;
+            padding-top: 1em;
+        }
+        div.footnotes:before {
+            border-top: 1px solid;
+            left: 0;
+            top: 0;
+            position: absolute;
+            width: 5cm;
+            content: '';
+        }
+        div.footnotes p {
+            font-size: 75%;
+            font-style: italic;
+            margin: 0 0 0.5em;
+        }
+    </style>
+</head>
+<body>
+    <div class="section">
+        <div class="page page-bg-01">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Cheap Cashgrab</span>
+            </div>
+            <div class="page-content">
+                <img src="img/Component/Cheap Cashgrab.svg" class="diagram">
+                <h2>On the Subject of a Cheap Cashgrab</h2>
+                <p class="flavour-text">It looks like someone tried to make a version of those arcade machines where it rains bills, only I don't know how long ago they did it, because some of these currencies no longer exist, and the machine itself is pretty beat-up.</p>
+                <table class="smalltable">
+                <tr><td class="lag"></td><td class="lag"></td><td class="lag"></td></tr>
+                <tr><td class="lag"></td><td></td><td class="lag"></td></tr>
+                <tr><td class="lag"></td><td class="lag"></td><td class="lag"></td></tr>
+                </table>
+                <p>Press the lone button at the top of the module to begin a 3-minute timer. Scoring 15 points during that time will disarm the module; failing to do so will cause a strike.</p>
+                <p>Pressing a valid button will earn one point; pressing an invalid button will cause a strike. The lone button is always valid, but will never score points; the symbol on it can be safely ignored.</p> 
+                <p>A button is valid if its symbol matches the symbol in its position in one of the twelve small tables below. The initial table is the only one that has exactly three symbols valid from the beginning.</p>
+
+                <table class="smalltable">
+                <tr><td class="problem"></td><td class="problem"></td><td class="problem"></td></tr>
+                <tr><td class="problem"></td><td></td><td class="problem"></td></tr>
+                <tr><td class="problem"></td><td class="problem"></td><td class="problem"></td></tr>
+                </table>
+                <p>Every time a button is pressed, you will move to a new small table using the combined directions of the lag between the button being pressed and the module responding (score increasing/striking, symbol changing, any side effects that occur as a result of problems) in the first 3x3 table, and the problems resulting from that button press in the second 3x3 table. This movement wraps around.</p>
+                <p>At a score of 5–10, button presses will have up to two problems, and at a score of 10–15, button presses will have up to three problems. There will be a status LED to the left of the timer to determine lag for the lone button; pressing it will toggle its on-off status.</p>
+                <div class="footnotes">
+                    <div class="footnote" style="display:none"><p>*&nbsp;The button is valid if either symbol is in a matching position.</p></div>
+                    <div class="footnote" style="display:none"><p>**&nbsp;If this problem is not present in a button press and the text is garbled, the text will become ungarbled.</p></div>
+                    <div class="footnote" style="display:none"><p>***&nbsp;Apply the movement from the previous button's lag and problems to the symbol in the new table to get the actual symbol.<span id="extra-note" style="display:none"> This problem coexists with problems that cause multiple symbols to display if one of them is the previous symbol.</span></p></div>
+                </div>
+            </div>
+            <div class="page-footer relative-footer">1</div>
+        </div>
+        <div class="page page-bg-02">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Cheap Cashgrab</span>
+            </div>
+            <div class="page-content">
+                <table class="outertable"><tr><td><table class="innertable"><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr></table></td><td><table class="innertable"><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr></table></td><td><table class="innertable"><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr></table></td><td><table class="innertable"><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr></table></td></tr>
+                <tr><td><table class="innertable"><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr></table></td><td><table class="innertable"><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr></table></td><td><table class="innertable"><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr></table></td><td><table class="innertable"><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr></table></td></tr>
+                <tr><td><table class="innertable"><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr></table></td><td><table class="innertable"><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr></table></td><td><table class="innertable"><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr></table></td><td><table class="innertable"><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr><tr><td><img></td><td><img></td><td><img></td><td><img></td></tr></table></td></tr></table>
+            </div>
+            <div class="page-footer relative-footer">2</div>
+        </div>
+    </div>
+</body>
+</html>

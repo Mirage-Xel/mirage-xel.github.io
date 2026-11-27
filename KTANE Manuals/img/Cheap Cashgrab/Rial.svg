@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   inkscape:version="1.0 (4035a4fb49, 2020-05-01)"
+   height="379.9393"
+   width="721.31"
+   sodipodi:docname="Rial.svg"
+   version="1.1"
+   viewBox="0 0 721.31001 379.9393"
+   data-name="Layer 1"
+   id="Layer_1">
+  <metadata
+     id="metadata10">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title></dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <defs
+     id="defs8" />
+  <sodipodi:namedview
+     inkscape:current-layer="Layer_1"
+     inkscape:window-maximized="1"
+     inkscape:window-y="-8"
+     inkscape:window-x="-8"
+     inkscape:cy="189.96928"
+     inkscape:cx="360.64999"
+     inkscape:zoom="1.5579476"
+     showgrid="false"
+     id="namedview6"
+     inkscape:window-height="1017"
+     inkscape:window-width="1920"
+     inkscape:pageshadow="2"
+     inkscape:pageopacity="0"
+     guidetolerance="10"
+     gridtolerance="10"
+     objecttolerance="10"
+     borderopacity="1"
+     bordercolor="#666666"
+     pagecolor="#ffffff" />
+  <g
+     transform="translate(-10.03,-17.560715)"
+     id="RHhDp6">
+    <path
+       id="path2"
+       d="m 259.9,219.89 c -0.63,-49.2 11.44,-95.41 35.76,-137.75 36.04,-62.74 75.58,-82.5 144.12,-47.15 10.67,5.5 53.6,35.43 57.81,44.54 5.03,10.87 -27.48,103.87 -29.11,122.3 -34.69,-37.51 -99.37,-98.66 -154.85,-69.62 -45.05,23.58 -12.02,62.54 11.46,87.68 h 406.25 l -39.14,70.23 -289.2,-2 c -1.11,4.66 0.87,3.3 2.53,4.6 12.44,9.72 80.97,31.54 94.75,31.54 l 172.05,1.99 -39.49,71.25 H 10.03 L 49.27,326.26 H 321.41 L 284.3,290.13 H 69.33 l 39.23,-70.23 h 151.33 z" />
+  </g>
+</svg>
