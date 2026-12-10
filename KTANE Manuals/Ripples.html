@@ -1,0 +1,49 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1">
+    <title>Ripples — Keep Talking and Nobody Explodes Module</title>
+    <link rel="stylesheet" type="text/css" href="css/font.css">
+    <link rel="stylesheet" type="text/css" href="css/normalize.css">
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <script src="js/ktane-utils.js"></script>
+    <!-- Remove the whole style tag if empty -->
+    <style>
+        /* Remove this if you do not have any tables */
+        table {
+            margin: 1em auto;
+            border: none;
+        }
+		.mazes {
+		width: 30%;
+		display: flex;
+		margin:auto
+		}
+    </style>
+</head>
+<body>
+    <div class="section">
+        <div class="page page-bg-01">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Ripples</span>
+            </div>
+            <div class="page-content">
+                <img src="img/Component/Module Name.svg" class="diagram">
+                <h2>On the Subject of Ripples</h2>
+                <p class="flavour-text">The air crackles with sound.</p>
+
+                <table style="float: right"><tr><td class="corner"></td><th>Left</th><th>Right</th><th>Up</th><th>Down</th></tr>
+				<tr><th>0</th><td>Down</td><td>Left</td><td>Up</td><td>Right</td></tr>
+				<tr><th>1</th><td>Right</td><td>Down</td><td>Left</td><td>Up</td></tr>
+				<tr><th>2</th><td>Up</td><td>Right</td><td>Down</td><td>Left</td></tr></table
+                <p>The module is completely black. There are four directional buttons on it that can be felt but cannot be seen. You are in one of the four mazes below rotated by some multiple of 45 degrees, and move by using the directional buttons. If you did not run into a wall, a ripple will course across the module in the direction you moved after 13-15 seconds.</p>
+				<p>Once you start moving, a spirit will also make ripples, starting at some cell and teleporting back to it after it finishes its path, which it repeats. The spirit's moves are always shown in order. In addition, you will also sometimes hear a voice saying one to three directions. The first time you hear the voice, use the row of the table corresponding to the first character of the serial number mod 3. If it is a letter, convert it into its position in the alphabet. Press the directional buttons obtained within 5 seconds of hearing the voice; no other buttons may be pressed before responding. After each set of directions, move to the next character in the serial number, wrapping around if necessary. You will hear laughter when it is safe to stop paying attention to the module; the spirit will also stop.</p>
+				<p>At certain locations in the maze, there will be letters and digits visible beneath the ripples. Only the characters at the numbered positions in your maze are relevant, the rest are decoys. 1-5 seconds after navigating to the starting point of the spirit's path, you will hear a set of three directions. Use the character in the cell numbered 1 to determine a response to the first direction; likewise with the other two characters. Successfully doing this will solve the module. Responding to this set of directions normally will not strike.</p> 
+				<img class="mazes" src="img/Ripples/Mazes.svg">
+            </div>
+            <div class="page-footer relative-footer">Page 1 of 1</div>
+    </div>
+</body>
+</html>
