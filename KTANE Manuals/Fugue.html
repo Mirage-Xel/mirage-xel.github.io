@@ -15,12 +15,16 @@
         margin: 0em auto;
     }
 	.hex-table {
-	font-size:5pt;
+	font-size: 10pt;
+	clear: right;
 	}
+	 .smallfont-table {
+        margin: 1em auto;
+    }
     .smallfont-table td {
-        font-size: 8pt;
-        width: 80px;
-        height: 80px;
+        font-size: 10pt;
+        width: 120px;
+        height: 120px;
         text-align: center;
     }
 	        table.braille-table {
@@ -41,7 +45,7 @@
     
         /* Remove this if you only have a single page */
         .page-footer::before { content: 'Page '; }
-        .page-footer::after { content: ' of 2'; }
+        .page-footer::after { content: ' of 4'; }
     </style>
 	<script>
 	        let fullWordList = [
@@ -94,19 +98,19 @@
             let arr = [];
             for (let i = 0; i < 16; i++) {
                 let a = [];
-                for (let j = 0; j < 45; j++) {
-                    a.push(wordList[i * 45 + j]);
+                for (let j = 0; j < 44; j++) {
+                    a.push(wordList[i * 44 + j]);
                 }
                 arr.push(a);
             }
             let tds = Array.from(document.querySelectorAll(`.smallfont-table td`));
             for (let i = 0; i < 16; i++) {
                 let str = "";
-                for (let j = 0; j < 45; j++) {
+                for (let j = 0; j < 44; j++) {
                     str += arr[i][j];
-                    if (j % 5 != 4)
+                    if (j % 4 != 3)
                         str += "&nbsp;"
-                    else if (j !== 15)
+                    else if (j !== 12)
                         str += "<br>";
                 }
                 tds[i].innerHTML = str;
@@ -138,18 +142,26 @@
 				<tr><th></th><td>C</td><td>D</td><td>E</td><td>F</td></tr></table>
                 <p>Holding the module will play four simultaneous transmissions of Morse Code, Tap Code, Braille, and New York Point, encoded into binary and associated with a unique instrument, where a beat where the instrument plays represents a 1 and a beat where it doesn't represents a 0. Each transmission has a unique frequency from 2 to 9, which is the number of beats it has in some interval, which is random and consistent per-module.</p>
 				<p>Take the decoded words in alphabetical order, and for each, swap the row or column corresponding to that word's frequency and the one corresponding to its instrument. Headings do not swap. Then, taking the words in the order Morse Code, Tap Code, Braille, New York Point, take the next least significant bit from each word's position in the large table to find a fifth cell in the table. Any word from that cell is a valid answer.</p>
-				<p>When you tap the module, you will hear an 8-beat count-in using one of the four instruments. Enter your answer using that instrument's encoding and the count-in's rhythm. Holding the module will cancel the count-in and clear input.</p>
-                <table class="smallfont-table">
+				<p>When you tap the module, you will hear an 8-beat count-in using one of the four instruments. Enter your answer using that instrument's encoding and the count-in's rhythm. Holding the module will cancel the count-in and clear input.</p>           
+            </div>
+            <div class="page-footer relative-footer">1</div>
+        </div>
+		<div class="page page-bg-02">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Fugue</span>
+            </div>
+			            <div class="page-content">
+						 <table class="smallfont-table">
                     <tr><td></td><td></td><td></td><td></td></tr>
                     <tr><td></td><td></td><td></td><td></td></tr>
                     <tr><td></td><td></td><td></td><td></td></tr>
 					<tr><td></td><td></td><td></td><td></td></tr>
                 </table>
-            </div>
-            <div class="page-footer relative-footer">1</div>
-        </div>
-
-        <div class="page page-bg-02">
+	  </div>
+					<div class="page-footer relative-footer">2</div>
+		  </div>
+        <div class="page page-bg-03">
             <div class="page-header">
                 <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
                 <span class="page-header-section-title">Fugue</span>
@@ -162,7 +174,7 @@
 				<img id="morse-chart" src="img/Morse Code/morse-signals.svg">
 				<h4>Tap Code</h4>
 				 <table style="float: right; margin-left: 1em;">
-                       <tr><td class='corner'></td><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+                       <tr><td class="corner"></td><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
                         <tr><th>1</th><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td></tr>
                         <tr><th>2</th><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td></tr>
                         <tr><th>3</th><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td></tr>
@@ -170,9 +182,10 @@
                         <tr><th>5</th><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td></tr>
                 </table>
 				<p>Each letter is represented by a number of 1 bits equal to its row, a single 0 bit, a number of 1 bits equal to its column, and then for all letters except the final one another 0 bit. All Ks are replaced with Cs before encoding.</p>
-				            <div class="page-footer relative-footer">2</div>
+  </div>
+				<div class="page-footer relative-footer">3</div>
         </div>
-				  <div class="page page-bg-03">
+				  <div class="page page-bg-04">
             <div class="page-header">
                 <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
                 <span class="page-header-section-title">Fugue</span>
@@ -448,7 +461,7 @@
                     </g>
                 </svg>
             </div>
-            <div class="page-footer relative-footer">3</div>
+            <div class="page-footer relative-footer">4</div>
         </div>
     </div>
 	</div>
